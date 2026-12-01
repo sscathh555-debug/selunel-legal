@@ -5,265 +5,487 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="SELUNEL.のアカウントおよび関連データの削除申請ページです。">
   <title>アカウント削除申請 | SELUNEL.</title>
-  <link rel="stylesheet" href="style.css">
+
   <style>
-    .deletion-container {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 40px 24px 64px;
-      line-height: 1.9;
+    :root {
+      color-scheme: light;
+      --background: #f5f1e8;
+      --foreground: #352d27;
+      --secondary: #756657;
+      --accent: #59483c;
+      --border: #ded5c7;
     }
 
-    .deletion-section {
-      margin: 32px 0;
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      margin: 0;
+      padding: 0;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont,
+        "Helvetica Neue", "Hiragino Sans",
+        "Noto Sans JP", sans-serif;
+      font-size: 15px;
+      line-height: 1.9;
+      overflow-wrap: break-word;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 48px 32px 64px;
+    }
+
+    .site-header {
+      display: block;
+      width: 100%;
+      margin: 0 0 32px;
+      padding: 0 0 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: block;
+      margin: 0 0 20px;
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -1px;
+    }
+
+    .brand a {
+      color: var(--foreground);
+      text-decoration: none;
+    }
+
+    .navigation {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      width: 100%;
+      gap: 10px 24px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navigation a {
+      display: inline-block;
+      flex: 0 0 auto;
+      width: auto;
+      margin: 0;
+      padding: 0;
+      color: var(--secondary);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      writing-mode: horizontal-tb;
+      word-break: normal;
+      overflow-wrap: normal;
+    }
+
+    .navigation a:hover {
+      text-decoration: underline;
+    }
+
+    h1 {
+      margin: 0 0 24px;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    p {
+      margin: 0 0 16px;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 3px;
+    }
+
+    section {
+      margin: 36px 0;
+    }
+
+    ul,
+    ol {
+      margin: 12px 0 20px;
+      padding-left: 26px;
+    }
+
+    li {
+      margin: 6px 0;
+    }
+
+    .operator {
+      color: var(--secondary);
+      font-size: 14px;
     }
 
     .deletion-button {
       display: inline-block;
-      padding: 14px 24px;
-      margin: 12px 0;
-      background: #59483c;
-      color: #ffffff !important;
+      max-width: 100%;
+      margin: 8px 0 20px;
+      padding: 14px 26px;
       border-radius: 8px;
-      text-decoration: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.6;
       text-align: center;
+      text-decoration: none;
     }
 
-    .deletion-notice {
-      padding: 18px;
-      border: 1px solid #b9aa99;
+    .deletion-button:hover {
+      opacity: 0.88;
+    }
+
+    .notice {
+      margin: 24px 0;
+      padding: 18px 20px;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      margin: 20px 0;
-    }
-
-    .deletion-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 32px;
       font-size: 14px;
     }
 
-    .deletion-email {
+    .notice p:last-child {
+      margin-bottom: 0;
+    }
+
+    .email {
       overflow-wrap: anywhere;
+    }
+
+    .site-footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--secondary);
+      font-size: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 28px 20px 48px;
+      }
+
+      .brand {
+        font-size: 30px;
+        margin-bottom: 18px;
+      }
+
+      .site-header {
+        margin-bottom: 24px;
+        padding-bottom: 20px;
+      }
+
+      .navigation {
+        gap: 10px 16px;
+      }
+
+      .navigation a {
+        font-size: 12px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 17px;
+      }
+
+      section {
+        margin: 30px 0;
+      }
+
+      .deletion-button {
+        display: block;
+        width: 100%;
+      }
     }
   </style>
 </head>
 
 <body>
-  <main class="deletion-container">
 
-    <header>
-      <h1>SELUNEL.</h1>
+  <div class="container">
 
-      <nav class="deletion-nav">
+    <header class="site-header">
+
+      <div class="brand">
+        <a href="index.html">SELUNEL.</a>
+      </div>
+
+      <nav class="navigation" aria-label="法文書ナビゲーション">
         <a href="index.html">ホーム</a>
         <a href="terms.html">利用規約</a>
         <a href="privacy.html">プライバシーポリシー</a>
         <a href="guidelines.html">ガイドライン</a>
       </nav>
+
     </header>
 
-    <h2>アカウント削除申請</h2>
+    <main>
 
-    <p>
-      本ページでは、SELUNEL.のアカウントおよび
-      関連する個人データの削除を申請できます。
-      アプリをアンインストールした場合や、
-      アプリにログインできない場合も申請できます。
-    </p>
-
-    <p>運営者：SELUNEL. 運営</p>
-
-    <section class="deletion-section">
-      <h3>1. アカウント削除を申請する</h3>
+      <h1>アカウント削除申請</h1>
 
       <p>
-        以下のメール窓口から削除を申請してください。
-        アプリの再インストールは必要ありません。
+        本ページでは、SELUNEL.のアカウントおよび
+        関連する個人データの削除を申請できます。
+        アプリをアンインストールした場合や、
+        アプリにログインできない場合も申請できます。
       </p>
 
-      <a class="deletion-button"
-         href="mailto:selunel.madoguti@gmail.com?subject=SELUNEL.%20Account%20Deletion%20Request">
-        アカウント削除を申請する
-      </a>
+      <p class="operator">
+        運営者：SELUNEL. 運営
+      </p>
 
-      <p class="deletion-email">
-        メールアドレス：
-        <a href="mailto:selunel.madoguti@gmail.com">
-          selunel.madoguti@gmail.com
+      <section>
+
+        <h2>1. アカウント削除を申請する</h2>
+
+        <p>
+          以下のメール窓口から削除を申請してください。
+          アプリの再インストールは必要ありません。
+        </p>
+
+        <a
+          class="deletion-button"
+          href="mailto:selunel.madoguti@gmail.com?subject=SELUNEL.%20Account%20Deletion%20Request"
+        >
+          アカウント削除を申請する
         </a>
-      </p>
 
-      <p>申請メールには以下の情報をご記載ください。</p>
+        <p class="email">
+          メールアドレス：
+          <a href="mailto:selunel.madoguti@gmail.com">
+            selunel.madoguti@gmail.com
+          </a>
+        </p>
 
-      <ul>
-        <li>登録メールアドレス</li>
-        <li>削除を希望するユーザーID</li>
-        <li>登録している表示名</li>
-        <li>アカウント削除を希望する旨</li>
-      </ul>
+        <p>
+          申請メールには以下の情報をご記載ください。
+        </p>
 
-      <p>
-        ユーザーID等が不明な場合も、
-        その旨を記載してお問い合わせください。
-      </p>
+        <ul>
+          <li>登録メールアドレス</li>
+          <li>削除を希望するユーザーID</li>
+          <li>登録している表示名</li>
+          <li>アカウント削除を希望する旨</li>
+        </ul>
 
-      <div class="deletion-notice">
-        パスワード、ログイン用認証コード、
-        秘密鍵等は送信しないでください。
-        運営者がこれらの情報をメールで
-        お尋ねすることはありません。
-      </div>
-    </section>
+        <p>
+          ユーザーID等が不明な場合も、
+          その旨を記載してお問い合わせください。
+        </p>
 
-    <section class="deletion-section">
-      <h3>2. 本人確認と削除手続き</h3>
+        <div class="notice">
+          <p>
+            パスワード、ログイン用認証コード、
+            秘密鍵等は送信しないでください。
+            運営者がこれらの情報をメールで
+            お尋ねすることはありません。
+          </p>
+        </div>
 
-      <ol>
-        <li>削除申請メールを受け付けます。</li>
-        <li>登録メール等を用いて本人確認を行います。</li>
-        <li>削除対象アカウントを確認します。</li>
-        <li>本人確認完了後、削除処理を行います。</li>
-        <li>処理結果をメールでお知らせします。</li>
-      </ol>
+      </section>
 
-      <p>
-        複数のアカウントをご利用の場合は、
-        削除を希望するアカウントを指定してください。
-        原則として、指定されたアカウントのみを削除します。
-      </p>
-    </section>
+      <section>
 
-    <section class="deletion-section">
-      <h3>3. 削除されるデータ</h3>
+        <h2>2. 本人確認と削除手続き</h2>
 
-      <p>
-        アカウント削除に伴い、主に以下のデータを削除します。
-      </p>
+        <ol>
+          <li>削除申請メールを受け付けます。</li>
+          <li>登録メール等を用いて本人確認を行います。</li>
+          <li>削除対象アカウントを確認します。</li>
+          <li>本人確認完了後、削除処理を行います。</li>
+          <li>処理結果をメールでお知らせします。</li>
+        </ol>
 
-      <ul>
-        <li>対象アカウントの認証情報</li>
-        <li>プロフィールおよびプロフィール画像</li>
-        <li>本人の投稿および関連メディア</li>
-        <li>24h、2h、ノートの対象データ</li>
-        <li>つながりおよび接続申請情報</li>
-        <li>グループへの参加情報</li>
-        <li>対象となる画像・添付ファイル</li>
-        <li>対象アカウントの通知設定</li>
-        <li>対象アカウントの端末認証・セッション情報</li>
-      </ul>
-    </section>
+        <p>
+          複数のアカウントをご利用の場合は、
+          削除を希望するアカウントを指定してください。
+          原則として、指定されたアカウントのみを削除します。
+        </p>
 
-    <section class="deletion-section">
-      <h3>4. 削除後も保持される場合があるデータ</h3>
+      </section>
 
-      <p>
-        他の利用者との会話履歴に含まれる
-        ダイレクトメッセージやグループメッセージは、
-        他の参加者の会話履歴を維持するため、
-        アカウント削除後も保持される場合があります。
-      </p>
+      <section>
 
-      <p>
-        削除されたアカウントのプロフィールは削除され、
-        会話画面では「削除されたユーザー」等として
-        表示される場合があります。
-      </p>
+        <h2>3. 削除されるデータ</h2>
 
-      <p>
-        複数アカウントのうち一部のみを削除した場合、
-        残存アカウントの提供および認証に必要な
-        共通情報は引き続き保持します。
-      </p>
+        <p>
+          アカウント削除に伴い、
+          主に以下のデータを削除します。
+        </p>
 
-      <p>
-        不正利用防止、セキュリティ、障害対応、
-        法令上の義務等に必要な情報については、
-        必要な期間に限り保持する場合があります。
-      </p>
-    </section>
+        <ul>
+          <li>対象アカウントの認証情報</li>
+          <li>プロフィールおよびプロフィール画像</li>
+          <li>本人の投稿および関連メディア</li>
+          <li>24h、2h、ノートの対象データ</li>
+          <li>つながりおよび接続申請情報</li>
+          <li>グループへの参加情報</li>
+          <li>対象となる画像・添付ファイル</li>
+          <li>対象アカウントの通知設定</li>
+          <li>対象アカウントの端末認証・セッション情報</li>
+        </ul>
 
-    <section class="deletion-section">
-      <h3>5. データの保存期間と削除時期</h3>
+      </section>
 
-      <p>
-        本人確認完了後、速やかに削除処理を行います。
-        処理に時間を要する場合は、
-        メールにて進捗や処理状況をご案内します。
-      </p>
+      <section>
 
-      <p>
-        依存関係がなくなった認証コード管理情報、
-        認証許可情報、不要な登録予約情報等は、
-        原則として有効期限経過から24時間以降に
-        定期削除の対象となります。
-      </p>
+        <h2>4. 削除後も保持される場合があるデータ</h2>
 
-      <p>
-        レート制限記録は、原則として記録された
-        時間枠の開始から24時間経過後に
-        定期削除の対象となります。
-      </p>
+        <p>
+          他の利用者との会話履歴に含まれる
+          ダイレクトメッセージやグループメッセージは、
+          他の参加者の会話履歴を維持するため、
+          アカウント削除後も保持される場合があります。
+        </p>
 
-      <p>
-        定期削除は15分間隔で実行する設定としています。
-        他の認証処理との競合や依存関係がある場合は、
-        削除時期が延びる場合があります。
-      </p>
+        <p>
+          削除されたアカウントのプロフィールは削除され、
+          会話画面では「削除されたユーザー」等として
+          表示される場合があります。
+        </p>
 
-      <p>
-        バックアップ、会話履歴、法令上必要な情報等のうち、
-        個別の固定保存期間が定められていないものについては、
-        保存目的、運用上の必要性および法令に応じて
-        取り扱います。
-      </p>
-    </section>
+        <p>
+          複数アカウントのうち一部のみを削除した場合、
+          残存アカウントの提供および認証に必要な
+          共通情報は引き続き保持します。
+        </p>
 
-    <section class="deletion-section">
-      <h3>6. 個別データの削除に関するお問い合わせ</h3>
+        <p>
+          不正利用防止、セキュリティ、障害対応、
+          法令上の義務等に必要な情報については、
+          必要な期間に限り保持する場合があります。
+        </p>
 
-      <p>
-        アカウント削除後に保持される情報や、
-        特定の個人データの削除についても、
-        上記メール窓口までお問い合わせください。
-        本人確認のうえ、個別に確認・対応します。
-      </p>
-    </section>
+      </section>
 
-    <section class="deletion-section">
-      <h3>7. 注意事項</h3>
+      <section>
 
-      <ul>
-        <li>完了したアカウント削除は取り消せません。</li>
-        <li>削除済みのアカウントは復元できません。</li>
-        <li>アプリのアンインストールだけでは退会になりません。</li>
-        <li>本人確認ができない場合は削除手続きを進められない場合があります。</li>
-      </ul>
-    </section>
+        <h2>5. データの保存期間と削除時期</h2>
 
-    <section class="deletion-section">
-      <h3>8. お問い合わせ</h3>
+        <p>
+          本人確認完了後、速やかに削除処理を行います。
+          処理に時間を要する場合は、
+          メールにて進捗や処理状況をご案内します。
+        </p>
 
-      <p>SELUNEL. 運営</p>
+        <p>
+          依存関係がなくなった認証コード管理情報、
+          認証許可情報、不要な登録予約情報等は、
+          原則として有効期限経過から24時間以降に
+          定期削除の対象となります。
+        </p>
 
-      <p class="deletion-email">
-        <a href="mailto:selunel.madoguti@gmail.com">
-          selunel.madoguti@gmail.com
-        </a>
-      </p>
+        <p>
+          レート制限記録は、原則として記録された
+          時間枠の開始から24時間経過後に
+          定期削除の対象となります。
+        </p>
 
-      <p>
-        <a href="privacy.html">
-          プライバシーポリシー
-        </a>
-      </p>
-    </section>
+        <p>
+          定期削除は15分間隔で実行する設定としています。
+          他の認証処理との競合や依存関係がある場合は、
+          削除時期が延びる場合があります。
+        </p>
 
-    <footer>
+        <p>
+          バックアップ、会話履歴、法令上必要な情報等のうち、
+          個別の固定保存期間が定められていないものについては、
+          保存目的、運用上の必要性および法令に応じて
+          取り扱います。
+        </p>
+
+      </section>
+
+      <section>
+
+        <h2>6. 個別データの削除に関するお問い合わせ</h2>
+
+        <p>
+          アカウント削除後に保持される情報や、
+          特定の個人データの削除についても、
+          上記メール窓口までお問い合わせください。
+          本人確認のうえ、個別に確認・対応します。
+        </p>
+
+      </section>
+
+      <section>
+
+        <h2>7. 注意事項</h2>
+
+        <ul>
+          <li>
+            完了したアカウント削除は取り消せません。
+          </li>
+          <li>
+            削除済みのアカウントは復元できません。
+          </li>
+          <li>
+            アプリのアンインストールだけでは退会になりません。
+          </li>
+          <li>
+            本人確認ができない場合は
+            削除手続きを進められない場合があります。
+          </li>
+        </ul>
+
+      </section>
+
+      <section>
+
+        <h2>8. お問い合わせ</h2>
+
+        <p>SELUNEL. 運営</p>
+
+        <p class="email">
+          <a href="mailto:selunel.madoguti@gmail.com">
+            selunel.madoguti@gmail.com
+          </a>
+        </p>
+
+        <p>
+          <a href="privacy.html">
+            プライバシーポリシー
+          </a>
+        </p>
+
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
       <p>© 2026 SELUNEL.</p>
     </footer>
 
-  </main>
+  </div>
+
 </body>
 </html>
